@@ -24,7 +24,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * 内测的检查更新。新包和一份 `latest.json` 放在官网那台服务器的 `/app/` 下（`scripts/publish.sh` 传上去）。
+ * 内测的检查更新。`latest.json` 和下载跳转由 `https://daodian.oncueapp.icu/app/` 提供
+ * （`cook-ai/daodian-update` 动态读蒲公英并 302 跳转到下载直链，`scripts/publish.sh` 传包到蒲公英）。
  *
  * 只是「知道有新版、点一下装上」：同一个签名、versionCode 更大，系统装的时候就是覆盖升级，数据都在。
  * 下载交给系统的 DownloadManager（离开 app 也接着下，通知栏有进度），下完交给系统安装器。

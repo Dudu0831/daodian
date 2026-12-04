@@ -69,7 +69,7 @@ python3 -m unittest discover -s scripts -p 'test_pgyer_release.py'
 ./scripts/publish.sh "这一版改了什么"  # 正式发布
 ```
 
-自动打签名包 → 上传蒲公英 → 校验 → VPS 备份/下载转接 → 更新 `latest.json`；无需手填 `buildKey`。私有配置默认用相邻 `daodian-web/.local/pgyer-download.json`（可用 `PGYER_CONFIG` 指定）。中断后保留 `.local/pgyer-releases/`，用相同更新说明重跑；前置检查失败不切换线上版本。
+自动打签名包 → 上传蒲公英 → 下载核对 SHA-256 → 等待 `https://daodian.oncueapp.icu/app/latest.json` 同步 → 校验 302 跳转与断点续传；无需手填 `buildKey`，不再连旧 VPS。私有配置优先读本仓库 `.local/pgyer-download.json`，不存在时回退读相邻 `daodian-web/.local/pgyer-download.json`（可用 `PGYER_CONFIG` 指定）。中断后保留 `.local/pgyer-releases/`，用相同更新说明重跑不会重复上传。
 
 发布成功后提交版本号和发版记录，创建 `v<versionName>` 标签，并将提交和标签推到 `origin`（DESIGN §11.2）。
 
@@ -173,7 +173,7 @@ release 签名靠根目录的 `keystore.properties` + `daodian-release.keystore`
 - **切深色 / 转屏后，速记交过来的话又发了一遍**：Activity 重建时 `onCreate` 又读了一遍旧 intent。现在只在 `savedInstanceState == null` 时读。
 - **打开 app 先闪一下空对话**：记录读回来之前不画空状态、开屏按住（§6.1）。
 - **轻提醒到点弹了但没声音**：不是渠道的事，是那台手机的通知音量为 0（铃声、闹钟音量都开着，免打扰没开）。`adb shell dumpsys audio` 里看 `STREAM_NOTIFICATION` 那段的 `2 (speaker): 0`；免打扰看 `settings get global zen_mode`（§5.6）。
-- **发版停在「非预期的安装包下载地址」**：蒲公英把新包的下载跳到了脚本名单以外的主机（0.1.5 那次是 `cos3.pgyer.com`）。这时包已经传上蒲公英，`latest.json` 还没切，装着旧版的人不受影响。先看清跳去的主机确实是蒲公英的，加进 `scripts/pgyer_release.py` 的 `DOWNLOAD_HOSTS`，再用**同一句**更新说明重跑 —— 接着上次的进度走，不会重复上传。
+- **发版停在「非预期的安装包下载地址」**：蒲公英把新包的下载跳到了脚本和 `daodian-update` 白名单以外的主机（`*.pgyer.com` 子域已默认放行）。先看清跳去的主机确实是蒲公英的，加进 `scripts/pgyer_release.py` 的 `DOWNLOAD_HOSTS`（以及服务端 `cook-ai/daodian-update`），再用**同一句**更新说明重跑 —— 接着上次的进度走，不会重复上传。
 - **09-30 之前的版本升上来，记账先一条都不收**：听哪些 app 改成全由你勾、默认一个不听，装完去设置 →「权限与监听」→ 谁在听 → 记账，把支付宝、招商银行、掌上生活、建设银行勾上（§10.2）。
 - **留着等删的壳都记在 [docs/cleanup.md](docs/cleanup.md)**：现在只剩冷启动删旧文件那几行，定在 0.2.4 删。加了新的壳在那里记一行。
 - **挪包之后装新包要连数据卸载**（09-24 那次）：通知使用权、小组件、闹钟、WorkManager 都按全类名记（§2.2）。内测之后不能再这么干：要挪按全类名记的类，旧名字留下（Activity 留 `activity-alias`、Worker 留空壳子类），10-15 挪速记和记忆整理就是这么做的（`QuickAddActivity` 在 manifest 留了旧名字的 alias，`TidyWorker` 在 `agent/memory/tidy/` 留了空壳子类）。存在手机上的名字也不改：`chat.db`、路由 `"chat"`、`chat-tidy-idle` 这些，代码里改叫 conversation 了也照旧（`ConversationDatabase` 改了类名，schemas 目录跟着改，导出的 json 一样）。
