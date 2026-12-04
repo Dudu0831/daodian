@@ -16,6 +16,9 @@ import com.abc.daodian.ledger.tools.LedgerTools
 import com.abc.daodian.reminder.notice.ReminderNoticeAgent
 import com.abc.daodian.reminder.tools.FakeReminderDesk
 import com.abc.daodian.reminder.tools.ReminderTools
+import com.abc.daodian.shared.theme.ThemeState
+import com.abc.daodian.theme.assistant.ThemeDesk
+import com.abc.daodian.theme.assistant.ThemeTools
 import com.abc.daodian.runtime.Agent
 import com.abc.daodian.runtime.AgentRuntime
 import com.abc.daodian.runtime.Input
@@ -84,15 +87,19 @@ class AgentsTest {
     private fun assistantTools() =
         AssistantAgent.tools(FakeMemoryBook(), ReminderTools.forAssistant(FakeReminderDesk()) + LedgerTools.forAssistant(ledger))
 
-    /** 收着的工具包，照 `Modules.kt` 的顺序：通知监听层的、桌面卡片的 */
-    private fun assistantKits() = listOf(IntakeTools.kit(FakeDesk()), CardTools.kit(FakeCardDesk()))
+    /** 收着的工具包，照 `Modules.kt` 的顺序：通知监听层的、桌面卡片的、主题的 */
+    private fun assistantKits() = listOf(
+        IntakeTools.kit(FakeDesk()),
+        CardTools.kit(FakeCardDesk()),
+        ThemeTools.kit(object : ThemeDesk { override fun currentState() = ThemeState() })
+    )
 
     @Test
     fun `the assistant prompt is written for the tools the modules hand over`() {
         assertEquals(AssistantPrompt.TOOLS, assistantTools().map { it.name }.toSet() + "open_kit")
         // 包里的工具不在常驻的里面，也不写进提示词：它们的用法跟着包走
         val packed = assistantKits().flatMap { it.tools }.map { it.name }.toSet()
-        assertEquals(IntakeTools.NAMES + CardTools.NAMES, packed)
+        assertEquals(IntakeTools.NAMES + CardTools.NAMES + ThemeTools.NAMES, packed)
         assertTrue(packed.none { it in AssistantPrompt.TOOLS || it in AssistantPrompt.SYSTEM })
     }
 

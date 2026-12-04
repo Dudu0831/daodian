@@ -1,6 +1,5 @@
 package com.abc.daodian.intake.presentation
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,6 +50,7 @@ import com.abc.daodian.shared.ui.activityViewModel
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import com.abc.daodian.shared.theme.paperFill
 
 /*
  * 听通知的四页（设计稿方向 B：https://claude.ai/artifact/Qg7TytQpTJd5N4CtuacTB8）：
@@ -66,7 +66,7 @@ fun RulesScreen(onBack: () -> Unit, open: (String) -> Unit) {
     val items by vm.ruleItems.collectAsState()
     val deleted by vm.deleted.collectAsState()
 
-    Box(Modifier.fillMaxSize().background(colors.paper)) {
+    Box(Modifier.fillMaxSize().paperFill(colors)) {
         Column(Modifier.fillMaxSize()) {
             ScreenTopBar("规则", onBack)
             val list = items ?: return@Column
@@ -118,7 +118,7 @@ fun RuleScreen(id: Long, onBack: () -> Unit, open: (String) -> Unit) {
     val entries by vm.entries.collectAsState()
     val item = items?.firstOrNull { it.rule.id == id }
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         ScreenTopBar(item?.rule?.name ?: "规则", onBack)
         // 还没读出来，或者刚删掉正往回退
         val rule = item?.rule ?: return@Column
@@ -181,7 +181,7 @@ fun NoticesScreen(onBack: () -> Unit, open: (String) -> Unit) {
     val colors = DaodianColors.current
     val entries by vm.entries.collectAsState()
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         ScreenTopBar("收到的通知", onBack)
         val list = entries ?: return@Column
         val zone = ZoneId.systemDefault()
@@ -215,7 +215,7 @@ fun NoticeScreen(id: Long, onBack: () -> Unit, open: (String) -> Unit) {
     val ruleNames by vm.ruleNames.collectAsState()
     val e = entries?.firstOrNull { it.row.id == id }
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         ScreenTopBar(e?.let { titleOf(it) } ?: "通知", onBack)
         // 还没读出来，或者办完 30 天被清掉了
         if (e == null) return@Column

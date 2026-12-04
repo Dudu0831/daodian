@@ -1,6 +1,5 @@
 package com.abc.daodian.reminder.presentation
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -41,6 +40,7 @@ import com.abc.daodian.shared.ui.SettingRow
 import com.abc.daodian.shared.ui.UndoBar
 import com.abc.daodian.shared.ui.activityViewModel
 import java.time.LocalTime
+import com.abc.daodian.shared.theme.paperFill
 
 
 /**
@@ -57,7 +57,7 @@ fun ReminderSettingsScreen(onBack: () -> Unit, open: (String) -> Unit) {
     val checkTime by vm.checkTime.collectAsState()
     var pickingCheckTime by remember { mutableStateOf(false) }
 
-    Box(Modifier.fillMaxSize().background(colors.paper)) {
+    Box(Modifier.fillMaxSize().paperFill(colors)) {
         Column(Modifier.fillMaxSize()) {
             ScreenTopBar("提醒", onBack)
             Column(

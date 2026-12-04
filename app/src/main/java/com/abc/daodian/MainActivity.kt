@@ -8,18 +8,23 @@ import android.os.SystemClock
 import android.view.View
 import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.ContextCompat
 import com.abc.daodian.assistant.conversation.ConversationViewModel
 import com.abc.daodian.assistant.quick.WidgetFrame
 import com.abc.daodian.shared.navigation.Launch
+import com.abc.daodian.shared.theme.DaodianColors
 import com.abc.daodian.shared.theme.DaodianTheme
+import com.abc.daodian.shared.theme.isDark
 import com.abc.daodian.shell.AppNavHost
 import com.abc.daodian.shell.AppShortcuts
 import com.abc.daodian.update.Updates
@@ -62,6 +67,26 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             DaodianTheme {
+                // 状态栏、导航栏图标的明暗和窗口底色跟着眼下这套主题走，不跟系统（DESIGN.md §8.6）：
+                // 粉色主题配深色系统时，图标照样是深的；切页、键盘收起那一瞬露出来的窗口底也是这套的纸色（开了渐变就是那段渐变）
+                val palette = DaodianColors.current
+                val darkBars = palette.isDark
+                LaunchedEffect(palette.paper, palette.paperBottom) {
+                    window.setBackgroundDrawable(
+                        android.graphics.drawable.GradientDrawable(
+                            android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                            intArrayOf(palette.paper.toArgb(), palette.paperBottom.toArgb())
+                        )
+                    )
+                }
+                LaunchedEffect(darkBars) {
+                    val style = if (darkBars) {
+                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+                    }
+                    enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+                }
                 AppNavHost(
                     vm = vm,
                     request = request,

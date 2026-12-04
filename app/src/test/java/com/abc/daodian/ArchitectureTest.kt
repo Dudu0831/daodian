@@ -45,6 +45,10 @@ class ArchitectureTest {
                 val edge = p == "card/CardModule.kt" || p.startsWith("card/presentation/")
                 Rule(listOf("card", "shared", "runtime", "assistant.plugin", "module") + (if (edge) listOf("shell.entry") else emptyList()) + ALWAYS)
             }
+            p.startsWith("theme/") -> {
+                val edge = p == "theme/ThemeModule.kt" || p.startsWith("theme/presentation/")
+                Rule(listOf("theme", "shared", "runtime", "assistant.plugin", "module") + (if (edge) listOf("shell.entry") else emptyList()) + ALWAYS)
+            }
             p.startsWith("agent/") -> Rule(listOf("assistant") + ALWAYS)
             p.startsWith("whatsnew/") -> Rule(listOf("whatsnew", "shared", "module", "shell.entry") + ALWAYS)
             p.startsWith("update/") -> Rule(listOf("update", "shared") + ALWAYS)

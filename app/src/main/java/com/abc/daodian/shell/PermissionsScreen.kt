@@ -3,7 +3,6 @@ package com.abc.daodian.shell
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +44,7 @@ import com.abc.daodian.shared.ui.SettingRow
 import com.abc.daodian.shell.entry.HealthItem
 import com.abc.daodian.shell.entry.ShellEntries
 import com.abc.daodian.shell.entry.ShellEntry
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 权限：顶上一句体检结论，底下各模块要的系统权限（「提醒要的」），再往下是各模块自己那一组
@@ -77,7 +77,7 @@ fun PermissionsScreen(uis: List<ShellEntry>, onBack: () -> Unit) {
         }
     }
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         ScreenTopBar(title = "权限", onBack = onBack)
 
         Column(

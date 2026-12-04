@@ -1,6 +1,5 @@
 package com.abc.daodian.shell
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -49,6 +48,7 @@ import com.abc.daodian.shell.entry.ShellEntry
 import com.abc.daodian.update.Updates
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 设置首页：一列入口，点进去才是设置。见 DESIGN.md §08，设计稿方向 A：https://claude.ai/artifact/VhupokZXiZjFpi4iijS72w
@@ -79,7 +79,7 @@ fun SettingsScreen(
         onPauseOrDispose { }
     }
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         ScreenTopBar(title = "设置", onBack = onBack)
 
         Column(

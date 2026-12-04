@@ -2,6 +2,8 @@ package com.abc.daodian.assistant.conversation.render
 
 import com.abc.daodian.shared.theme.DarkPalette
 import com.abc.daodian.shared.theme.LightPalette
+import com.abc.daodian.shared.theme.ThemeKnobs
+import com.abc.daodian.shared.theme.ThemeSpec
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -47,5 +49,18 @@ class SvgColorsTest {
     fun `eight digit colors and longer hex are not cut in half`() {
         val src = """<svg fill="none"><rect fill="#FFFFFF80"/><rect fill="#fffa"/></svg>"""
         assertEquals(src, SvgColors.themed(src, DarkPalette))
+    }
+
+    @Test
+    fun `custom light theme swaps default palette colors to custom ones`() {
+        val custom = ThemeSpec("c1", "青瓷", ThemeKnobs(paper = 0xFFDCEBE4.toInt(), accent = 0xFF199B6B.toInt())).resolve()
+        val out = SvgColors.themed(
+            """<svg fill="none"><rect fill="${SvgColors.hex(LightPalette.accent)}"/><line stroke="currentColor"/></svg>""",
+            custom
+        )
+        assertEquals(
+            """<svg fill="none"><rect fill="${SvgColors.hex(custom.accent)}"/><line stroke="${SvgColors.hex(custom.ink)}"/></svg>""",
+            out
+        )
     }
 }

@@ -47,6 +47,7 @@ import com.abc.daodian.shared.theme.DaodianColors
 import com.abc.daodian.shared.theme.DaodianType
 import com.abc.daodian.shared.ui.ScreenTopBar
 import kotlinx.coroutines.launch
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 模型服务配置页 —— 抽屉 → 设置 → 模型服务进来；连不上时点顶上的告警带、没接模型时点印，也到这里。见 DESIGN.md 决策 8.4
@@ -97,7 +98,7 @@ fun ProviderScreen(vm: ConversationViewModel, onBack: () -> Unit) {
     }
     BackHandler(enabled = dirty) { askDiscard = true }
 
-    Column(Modifier.fillMaxSize().background(colors.paper).imePadding()) {
+    Column(Modifier.fillMaxSize().paperFill(colors).imePadding()) {
         ScreenTopBar(title = "模型服务", onBack = { leave() }) {
             TextButton(onClick = { save() }, enabled = dirty) {
                 Text("保存", color = if (dirty) colors.accent else colors.hint)

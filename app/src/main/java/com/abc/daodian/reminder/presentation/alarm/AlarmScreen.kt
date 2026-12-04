@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.abc.daodian.shared.theme.DaodianColors
 import com.abc.daodian.shared.theme.DaodianType
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 半夜会看到的那个屏幕 —— app 兑现价值的一刻。见 DESIGN.md §08 界面、视觉稿 Alarm / AlarmDark 两块画板。
@@ -47,7 +48,7 @@ fun AlarmScreen(
 ) {
     val colors = DaodianColors.current
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
 
         Column(
             Modifier

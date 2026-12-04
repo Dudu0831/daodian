@@ -95,6 +95,7 @@ import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
+import com.abc.daodian.shared.theme.paperFill
 
 /** 流停了之后再贴底跟一小段：等卡片落印、下面几行错峰展开完 */
 private const val FOLLOW_TAIL_NANOS = 900_000_000L
@@ -453,7 +454,7 @@ fun ConversationScreen(
     val sealTrack = rememberSealTrack(onPick = vm::setEffort)
     val manualEntry = remember { AssistantPlugins.manualEntry }
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
 
         // 顶栏和对话包在一起：按住说话时那一层盖住它们俩，输入条留在外面
         Box(

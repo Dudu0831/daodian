@@ -1,7 +1,6 @@
 package com.abc.daodian.intake.presentation
 
 import android.content.Intent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -43,6 +42,7 @@ import com.abc.daodian.shell.entry.SettingsStatus
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 通知管家的页（设置 → 功能 → 通知管家）：监听连没连着（重连、扫一遍），再是规则、收到的通知两个入口。
@@ -59,7 +59,7 @@ fun StewardScreen(onBack: () -> Unit, open: (String) -> Unit) {
     val granted = rememberGranted(vm)
     val busy = action == ListenerAction.Sweeping || action == ListenerAction.Reconnecting
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         ScreenTopBar(IntakeModule.LABEL, onBack)
         Column(
             Modifier

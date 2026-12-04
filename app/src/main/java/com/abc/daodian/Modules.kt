@@ -5,6 +5,7 @@ import com.abc.daodian.intake.IntakeModule
 import com.abc.daodian.ledger.LedgerModule
 import com.abc.daodian.module.Module
 import com.abc.daodian.reminder.ReminderModule
+import com.abc.daodian.theme.ThemeModule
 import com.abc.daodian.whatsnew.WhatsNewModule
 
 /**
@@ -16,5 +17,5 @@ import com.abc.daodian.whatsnew.WhatsNewModule
  * 桌面卡片接着：只给助手一个收着的工具包，钉什么由别的模块交（`Module.cards`）。
  * 新功能弹窗最后：只有盖在上面的那一层，不给助手、不占设置行。
  */
-val MODULES: List<Module> = listOf(ReminderModule, LedgerModule, IntakeModule, CardModule, WhatsNewModule)
+val MODULES: List<Module> = listOf(ReminderModule, LedgerModule, IntakeModule, CardModule, ThemeModule, WhatsNewModule)
 

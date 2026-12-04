@@ -1,7 +1,6 @@
 package com.abc.daodian.reminder.presentation.log
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,6 +44,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlin.math.abs
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 响得准不准：最近 [Accuracy.WINDOW] 次投递的统计（一句结论、一排漂移、三个数）。DESIGN.md §9.3 的验收靠它看个大概，
@@ -56,7 +56,7 @@ fun AccuracyScreen(vm: ReminderViewModel, onBack: () -> Unit) {
     val logs by vm.logs.collectAsState()
     val a = Accuracy.of(logs)
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         ScreenTopBar(title = "响得准不准", onBack = onBack)
         Column(
             Modifier

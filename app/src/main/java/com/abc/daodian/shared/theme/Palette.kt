@@ -1,6 +1,11 @@
 package com.abc.daodian.shared.theme
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 
 /**
  * 「墨宋」色板 —— 照抄自视觉稿（Claude Design 画布 c7073888）。见 DESIGN.md §8.1 视觉语言。
@@ -42,8 +47,15 @@ data class DaodianPalette(
     val red: Color,
     val amber: Color,
     /** 弹窗底下盖住整页的那层暗色（新功能弹窗） */
-    val scrim: Color
+    val scrim: Color,
+    /** 纸开了渐变时往下变成的那一色；没渐变就是 [paper]。整页铺底用 [paperFill] */
+    val paperBottom: Color = paper
 )
+
+/** 整页的底：没渐变铺 [DaodianPalette.paper]，开了渐变从上往下铺到 [DaodianPalette.paperBottom] */
+fun Modifier.paperFill(palette: DaodianPalette, shape: Shape = RectangleShape): Modifier =
+    if (palette.paperBottom == palette.paper) background(palette.paper, shape)
+    else background(Brush.verticalGradient(listOf(palette.paper, palette.paperBottom)), shape)
 
 val LightPalette = DaodianPalette(
     paper = Color(0xFFF2EFE6),

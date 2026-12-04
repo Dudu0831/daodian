@@ -59,6 +59,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 记忆管理页：它记着的每一条，点一条从底下弹出来改，左滑删（5 秒撤销），右上角「+」自己写一条。
@@ -89,7 +90,7 @@ fun MemoryScreen(onBack: () -> Unit) {
         undo = m
     }
 
-    Box(Modifier.fillMaxSize().background(colors.paper)) {
+    Box(Modifier.fillMaxSize().paperFill(colors)) {
         Column(Modifier.fillMaxSize()) {
             ScreenTopBar(title = "记忆", onBack = onBack) {
                 IconTapTarget(onClick = { editing = Editing(null) }) { PlusIcon(tint = colors.ink2) }

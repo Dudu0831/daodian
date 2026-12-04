@@ -54,6 +54,7 @@ import com.abc.daodian.shared.theme.DaodianColors
 import com.abc.daodian.shared.theme.DaodianType
 import com.abc.daodian.shared.ui.BackIcon
 import com.abc.daodian.shared.ui.IconTapTarget
+import com.abc.daodian.shared.theme.paperFill
 
 /*
  * 记账三层（设计稿：<https://claude.ai/artifact/PRk3CWeu24V4tKZgxkGLwn> 第二排）：
@@ -234,7 +235,7 @@ fun LedgerOverviewScreen(
     val period by vm.period.collectAsState()
     var showIncome by rememberSaveable { mutableStateOf(false) }
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         LedgerTopBar("记账", onBack) {
             PeriodSwitch(period.mode) { mode -> vm.setPeriod(Period(mode, if (mode == period.mode) period.anchor else java.time.LocalDate.now())) }
         }
@@ -418,7 +419,7 @@ fun LedgerCategoryScreen(
     val detail by flow.collectAsState(initial = null)
     val d = detail
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         LedgerTopBar(d?.name ?: "", onBack) {
             Text(period.label, style = DaodianType.bodySmall, color = colors.muted)
         }
@@ -470,7 +471,7 @@ fun LedgerTxnScreen(
     val d = detail
 
     // 打标签的输入框弹键盘时，整页往上让出来（底下那颗按钮也跟上去）
-    Column(Modifier.fillMaxSize().background(colors.paper).imePadding()) {
+    Column(Modifier.fillMaxSize().paperFill(colors).imePadding()) {
         LedgerTopBar("", onBack)
         if (d == null) return@Column
         val t = d.txn

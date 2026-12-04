@@ -1,6 +1,5 @@
 package com.abc.daodian.shell
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,6 +27,7 @@ import com.abc.daodian.shared.theme.DaodianType
 import com.abc.daodian.shared.ui.SettingsIcon
 import com.abc.daodian.shell.entry.ShellEntry
 import com.abc.daodian.update.Updates
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 左边的抽屉（设计稿方向 B「两张纸」：<https://claude.ai/artifact/PRk3CWeu24V4tKZgxkGLwn>）。
@@ -48,7 +48,7 @@ fun AppDrawer(
         Modifier
             .width(318.dp)
             .fillMaxHeight()
-            .background(colors.paper)
+            .paperFill(colors)
             .statusBarsPadding()
             .navigationBarsPadding()
             .padding(horizontal = 16.dp)

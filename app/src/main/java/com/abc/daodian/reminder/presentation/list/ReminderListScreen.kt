@@ -98,6 +98,7 @@ import java.time.ZoneId
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 提醒列表 · 时间轴。见 DESIGN.md §08，设计稿「方向 B」：
@@ -188,7 +189,7 @@ fun ReminderListScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(colors.paper)) {
+    Box(Modifier.fillMaxSize().paperFill(colors)) {
         Column(Modifier.fillMaxSize()) {
             ScreenTopBar(title = "提醒", onBack = onBack) {
                 Box(
@@ -271,7 +272,7 @@ fun ReminderListScreen(
             )
             Box(
                 Modifier.fillMaxWidth().height(fade).align(Alignment.BottomCenter)
-                    .background(Brush.verticalGradient(listOf(colors.paper.copy(alpha = 0f), colors.paper)))
+                    .background(Brush.verticalGradient(listOf(colors.paperBottom.copy(alpha = 0f), colors.paperBottom)))
             )
             }
         }

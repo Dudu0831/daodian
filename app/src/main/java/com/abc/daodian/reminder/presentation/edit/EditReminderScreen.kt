@@ -81,6 +81,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.temporal.TemporalAdjusters
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * [CUSTOM] = 模型建的、这页画不出来的规则（「每周一、三」「每两周」）。
@@ -199,7 +200,7 @@ fun EditReminderScreen(vm: ReminderViewModel, reminderId: Long?, onBack: () -> U
     val repeatOptions = repeatOptions(date, originalRrule)
     val repeatLabel = repeatOptions.firstOrNull { it.choice == repeat }?.label ?: "不重复"
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         ScreenTopBar(title = if (existing == null) "新建提醒" else "改一下", onBack = onBack)
 
         Box(Modifier.weight(1f)) {
@@ -413,7 +414,7 @@ fun EditReminderScreen(vm: ReminderViewModel, reminderId: Long?, onBack: () -> U
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(colors.paper)
+                .background(colors.paperBottom)
                 .windowInsetsPadding(WindowInsets.ime.union(WindowInsets.navigationBars))
         ) {
             Box(Modifier.fillMaxWidth().height(1.dp).background(colors.rule))

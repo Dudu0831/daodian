@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.abc.daodian.shared.theme.DaodianPalette
-import com.abc.daodian.shared.theme.DarkPalette
+import com.abc.daodian.shared.theme.LightPalette
 import java.io.ByteArrayInputStream
 
 /** 模型的脚本只够得着这三个口。都是从 WebView 自己的线程调进来的，先回主线程 */
@@ -70,7 +70,7 @@ internal fun sandboxed(view: WebView): WebView = view.apply {
 
 /** 外面包一层：CSP、色板变量、报错、量高度 */
 internal fun page(raw: String, c: DaodianPalette): String {
-    val source = if (c == DarkPalette) SvgColors.themed(raw, c) else raw
+    val source = if (c != LightPalette) SvgColors.themed(raw, c) else raw
     fun v(color: androidx.compose.ui.graphics.Color) = SvgColors.hex(color)
     return """
 <!doctype html><html><head><meta charset="utf-8">

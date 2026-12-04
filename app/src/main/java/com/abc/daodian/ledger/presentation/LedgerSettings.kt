@@ -1,6 +1,5 @@
 package com.abc.daodian.ledger.presentation
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -39,6 +38,7 @@ import com.abc.daodian.shared.ui.ScreenTopBar
 import com.abc.daodian.shared.ui.SettingRow
 import com.abc.daodian.shared.ui.activityViewModel
 import java.time.LocalTime
+import com.abc.daodian.shared.theme.paperFill
 
 /**
  * 记账的设置页：整理（现在整理一次、多久整理一次、整理员自己打标签）、对账（每晚对账）。流程见 DESIGN.md §10。
@@ -58,7 +58,7 @@ fun LedgerSettingsScreen(onBack: () -> Unit) {
     var pickingCheckTime by remember { mutableStateOf(false) }
     var pickingHours by remember { mutableStateOf(false) }
 
-    Column(Modifier.fillMaxSize().background(colors.paper)) {
+    Column(Modifier.fillMaxSize().paperFill(colors)) {
         ScreenTopBar("记账", onBack)
         Column(
             Modifier

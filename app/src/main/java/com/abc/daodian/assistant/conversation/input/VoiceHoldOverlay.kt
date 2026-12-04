@@ -118,7 +118,7 @@ fun VoiceHoldOverlay(
 ) {
     val colors = DaodianColors.current
     val cancel = zone == VoiceHold.Cancel || dropped
-    Column(modifier.background(colors.paper.copy(alpha = 0.84f))) {
+    Column(modifier.background(colors.paperBottom.copy(alpha = 0.84f))) {
         Box(
             Modifier.weight(BOX_BOTTOM).fillMaxWidth().padding(horizontal = 34.dp),
             contentAlignment = Alignment.BottomCenter

@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.abc.daodian.shared.theme.DaodianColors
 import com.abc.daodian.shared.theme.DaodianType
-import com.abc.daodian.shared.theme.DarkPalette
 
 /*
  * 模型画的东西：```html 代码块（会动、能点的小组件），以前的 ```svg 图也在这里画。见 DESIGN.md §6.8
@@ -92,8 +91,7 @@ internal const val SAY_WITHIN_MS = 1500L
 @Composable
 internal fun WidgetBlock(source: String, modifier: Modifier, fallback: @Composable () -> Unit) {
     val colors = DaodianColors.current
-    val dark = colors == DarkPalette
-    val cacheKey = "$dark\u0000$source"
+    val cacheKey = "${colors.hashCode()}\u0000$source"
     var height by remember(cacheKey) { mutableFloatStateOf(heights[cacheKey] ?: FIRST_H) }
     var error by remember(cacheKey) { mutableStateOf(errors[cacheKey]) }
     val broken by rememberUpdatedState(LocalDrawingBroken.current)
