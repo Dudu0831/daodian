@@ -8,16 +8,17 @@
 
 **手机和线上**
 - 真机是荣耀 LGE-AN10（Android 15），模型是火山方舟 `deepseek-v4.1-flash`。
-- 线上：**0.2.2 / versionCode 15**（11-21 发的：提醒重新设计、清单、倒数、桌面卡片网页截图、想多久、新功能弹窗四页；包 310MB）。这一版有什么在 [docs/history.md](docs/history.md)「11-14 到 11-19」「11-20 到 11-21」。
-- 用户手机上的 release 包：**12-04 从 `theme-paper` 的 `0de4e4f` 打的正式包**（版本号写 0.2.2（15），带外观与主题），覆盖装了 11-21 那个 14，用户试了说没问题。发 0.2.3 后会查到 0.2.3。
+- 线上：**0.2.3 / versionCode 16**（12-04 发：外观与主题、新功能弹窗 0.2.3、更新源切到 `daodian.oncueapp.icu`、权限页挂 APP 备案号 `蜀ICP备2026076259号-2A`；包 309MB）。0.2.2 及更早的历史见 [docs/history.md](docs/history.md)。
+- 用户手机上的 release 包：**12-04 从 `theme-paper` 的 `0de4e4f` 打的正式包**（版本号写 0.2.2（15），带外观与主题），覆盖装了 11-21 那个 14，用户试了说没问题。现在可以点「检查更新」升级到 0.2.3。
 - debug 包 `com.abc.daodian.debug`：手机上是 11-21 那个临时写成 15 的预览包，数据清过一次。
 - 模拟器 `daodian35`（Android 15 arm64，`emulator -avd daodian35`）：钟跳到了 12 月、时区洛杉矶，用着「米樱朱砂」主题。库里 #1 是改过的「去旧金山出差」（11-10 DONE，清单 13 样全勾，有降噪耳机、褪黑素、猫托给楼下王姐、折叠衣架），留给「建清单先翻旧清单」验；对话里留着一句模型没回的「pack for my business trip to Singapore」。
 - 提示词 `assistant-v17`、`reminder-notice-v4`。库：`reminder.db` v5、`card.db` v3、`chat.db` v4、`ledger.db` v2。
 
-**0.2.3（准备发，分支 `theme-paper`，还没并进 `main`；版本号已改 0.2.3 / 16，`publish.sh --check` 过了）**
+**0.2.3（12-04 已发，versionCode 16，更新源已切到 `https://daodian.oncueapp.icu/app/latest.json`）**
 - **外观与主题**（DESIGN §8.6）：一套主题一种长相、跟随系统 = 白天晚上各挑一套；一套是**纸（可渐变，上下两色同是亮或同是暗）、印色、气泡**三样，深浅看纸，各页最外层 `paperFill` 铺渐变；新建页三张卡片（笺纸 / 印色 / 气泡）、点「用这套」弹窗起名；工具包 `theme` 的 `propose_theme`（`paper`、`paper_bottom`、`accent`、`bubble`）、对话里的配色卡片。12-04 用户在荣耀上装正式包试过，说没问题（细项没记）。**没验**：AI 出卡片（新参数）和「再调调」；晚上那格「照白天的」；键盘弹起时起名弹窗被顶上去（能点，没看顺不顺）。
 - **新功能弹窗 0.2.3**（§11.4）：一页「纸也能换颜色」，`whatsnew/Releases` 的 16，动图 `assets/whatsnew/16/theme.webp`（场景页 `promo/whatsnew-16-theme.html`）；设计稿 <https://claude.ai/artifact/4WzCQ5DxySLroajJYCysUm>。0.2.1 那三页连图删了。
-- 发完要做：带 `fa2fd1f` 的 debug 包（`daodian-0.2.3-debug-noticecounts.apk`）；荣耀上的 15 点设置 →「版本」→「检查更新」，走一遍查到新版、下载、覆盖装（§11.2，0.2.1 起一直没验），装完看数据在、闹钟在、主题还在。
+- **更新源与备案号**：`UPDATE_FEED` 切到新域名 `https://daodian.oncueapp.icu/app/latest.json`（旧服 `104-168-64-160.sslip.io` 已做完最后一次 0.2.3 过渡）；权限页底部挂 APP 备案号 `蜀ICP备2026076259号-2A`（点击跳工信部）。
+- 发完要做：带 `fa2fd1f` 的 debug 包（`build-share/daodian-0.2.3-debug-noticecounts.apk`）；荣耀上的 15 点设置 →「版本」→「检查更新」，走一遍查到新版、下载、覆盖装（§11.2，0.2.1 起一直没验），装完看数据在、闹钟在、主题还在、权限页备案号可点开。
 
 **还没做的**
 - 桌面小组件、桌面卡片、开屏、到点全屏页还是墨宋，没跟主题（要跟得把白天晚上两格色板交过去）。

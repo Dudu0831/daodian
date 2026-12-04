@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -101,10 +102,31 @@ fun PermissionsScreen(uis: List<ShellEntry>, onBack: () -> Unit) {
 
             uis.forEach { it.PermissionSection() }
 
-            Spacer(Modifier.height(40.dp))
+            Spacer(Modifier.height(28.dp))
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Text(
+                    text = ICP_NUMBER,
+                    style = DaodianType.caption,
+                    color = colors.muted,
+                    modifier = Modifier
+                        .clickable {
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(ICP_URL))
+                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                )
+                            }
+                        }
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                )
+            }
+            Spacer(Modifier.height(24.dp))
         }
     }
 }
+
+private const val ICP_NUMBER = "蜀ICP备2026076259号-2A"
+private const val ICP_URL = "https://beian.miit.gov.cn/"
 
 /** 各模块给的体检项，按模块分组，没给的不出现 */
 private fun healthGroups(context: android.content.Context): List<Pair<ShellEntry, List<HealthItem>>> =

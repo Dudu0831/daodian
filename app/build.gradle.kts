@@ -34,8 +34,8 @@ android {
         minSdk = 33          // DESIGN 决策 3.2：为了 Android 13 的内测者从 34 退回来，14 才有的接口三处版本分支
         targetSdk = 35
         // 发出去的每个包 versionCode 都要 +1：同号、降号覆盖不上
-        versionCode = 15
-        versionName = "0.2.2"
+        versionCode = 16
+        versionName = "0.2.3"
 
         // 本地语音识别（sherpa-onnx）的 native 库四个 ABI 加起来 70MB+，真机只要 arm64 那份
         ndk { abiFilters += "arm64-v8a" }
@@ -44,8 +44,8 @@ android {
         buildConfigField("String", "LLM_API_KEY",   "\"${secret("LLM_API_KEY")}\"")
         buildConfigField("String", "LLM_MODEL",     "\"${secret("LLM_MODEL")}\"")
 
-        // 内测的检查更新（update/Updates.kt）：新包和 latest.json 在官网服务器的 /app/ 下，scripts/publish.sh 传
-        buildConfigField("String", "UPDATE_FEED", "\"https://104-168-64-160.sslip.io/app/latest.json\"")
+        // 内测的检查更新（update/Updates.kt）：走 daodian.oncueapp.icu 动态读蒲公英并 302 跳转
+        buildConfigField("String", "UPDATE_FEED", "\"https://daodian.oncueapp.icu/app/latest.json\"")
     }
 
     signingConfigs {

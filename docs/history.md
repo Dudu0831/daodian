@@ -190,3 +190,4 @@ CLAUDE.md「现状」一节以前按日期记的流水，和功能表里「真�
 - 带 `fa2fd1f` 的 debug 包：`build-share/daodian-0.2.2-debug-noticecounts.apk`。
 - 海报：`promo/poster-022b.png`（「到点之前」，源 `poster-022b.html`，`node promo/render-poster.mjs` 出图）；旧的 `poster-022` 第三块写的还是零件拼，别再用。
 - 11-21 debug 包临时写成 `versionCode` 15，读到库里旧的 `SOON`（「过一会儿再提」，11-18 删了）一打开就崩，清数据了事。12-04 查过：线上用户不会撞到，v4 → v5 迁移只写 `DAILY` / `NONE`；只有 11-18 之前装过开发包、存过 `SOON` 的库会崩。
+- **12-04 发了 0.2.3**（versionCode 16）：外观与主题（纸渐变、印色、气泡、`propose_theme`）、新功能弹窗 0.2.3 一页「纸也能换颜色」、更新源切到 `https://daodian.oncueapp.icu/app/latest.json`（`cook-ai/daodian-update` 动态读蒲公英并 302 跳转）、权限页底部挂 APP 备案号 `蜀ICP备2026076259号-2A`。用旧 `publish.sh` 发完最后一次过渡版（旧服 `104-168-64-160.sslip.io` 与新服 `daodian.oncueapp.icu` 均已核对返回 `0.2.3 / 16`、size `308832810`，下载 302 转 `cos3.pgyer.com`）。
