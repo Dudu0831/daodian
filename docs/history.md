@@ -171,3 +171,22 @@ CLAUDE.md「现状」一节以前按日期记的流水，和功能表里「真�
 - 11-20：新功能弹窗 0.2.2 四页，设计稿 <https://claude.ai/artifact/Wou4q6ggvyxbiiiV2XfH4X>（用户改了第四页、挪到第一页）；动图用 three.js 场景页导出，每段截关键帧自己看过。
 - 11-21：debug 包临时写成 `versionCode` 15 打了预览包（`build-share/daodian-0.2.2-preview-debug-whatsnew.apk`）装上荣耀：读到旧库里的 `SOON` 一开就崩，用户同意后 `pm clear` 清了数据，重开正常，弹窗第一页弹出来了，后面几页用户自己看。
 - **11-21 发了 0.2.2**（versionCode 15）：提醒重新设计、清单、倒数、桌面卡片网页截图、想多久、新功能弹窗四页、删壳。第一次跑 `publish.sh` 时用户发现想多久进设置回来退回默认档，传蒲公英途中停掉（停在 `upload_started`，`latest.json` 没切），修完（`ccbc458`，`SealTrack.chosen` 改成状态；模拟器上旧包复现、新包验过）用同一句更新说明重跑，新包从头上传。发完核过：`latest.json` 是 0.2.2 / 15、size 309850588（和本地包一致）；`daodian-0.2.2.apk`、`daodian-0.2.1.apk` 都 302 转蒲公英。停掉那次传上蒲公英的旧包留在蒲公英上，没人用。没验：从「版本」那行覆盖升级到 0.2.2。
+
+## 0.2.2 发版前后的现状（12-04 从 CLAUDE.md「现状」挪过来）
+
+**0.2.2 里有的（11-21 发了）**：
+- **提醒重新设计**（§4.6）：只有一种提醒，六件事（哪天、几点、重复、提前几天、响铃 / 只发通知、不催 / 每晚再提）；`reminder.db` v5；排期一个纯函数 `scheduling/Schedule`；通知按钮 `delivery/NotificationButtons`；收尾时刻那一刻的并成一组通知；编辑页按六件事重画、提醒页小字一行；`stop_reminders`；11-18 删了「过一会儿再提」。真机上迁移、排期验过。
+- **清单**（§4.5）：编辑页那一组、提醒页小字、通知、全屏页、`create_reminder` 的 `items`、`change_checklist`；11-19 建清单前先翻以前的清单（`list_reminders` 的 `with_checklist`）。
+- **倒数**（§4.4）、**提醒页重画**（§08）。
+- **工具包**（§6.11）：`open_kit` 打开，现在有通知管家、桌面卡片两个包。
+- **桌面卡片**（§8.5）：**模型写网页、后台截图**（11-19 选的「乙」，替掉了零件拼的那套）；数据只绑提醒和记账、四种大小四个桌面组件；数据变了只重画变了的那块；`card.db` v3；放上桌面只由人点预览底下的「放到桌面 ›」。11-20 从 `card-html` 并进来，用户在荣耀上试过。
+- **想多久**（§8.4）：点顶栏的印、长成胶囊、往下滑选五档，印泥浓淡就是档位，画卡片那几轮至少多想；配置页的「先想一想再答」、点印的纸签删了。
+- **新功能弹窗 0.2.2**（§11.4）：四页（想多久、提前提醒、清单、桌面卡片），`whatsnew/Releases` 的 15，动图 `assets/whatsnew/15/`；场景页 `promo/whatsnew-15-*.html` + `whatsnew-15-kit.js`（`promo/` 不进 git）；设计稿 <https://claude.ai/artifact/Wou4q6ggvyxbiiiV2XfH4X>。0.2.0 那页连图删了。
+- **删壳、清旧文件**：[cleanup.md](cleanup.md)「0.2.2 删」那三样删了；冷启动删一次 0.2.0 之前的旧文件（`intake/LegacyFiles`，0.2.4 删）。
+- **问卡**（§6.6）：固定槽位，11-18 照设计稿「甲」重排，`hint` 加回，记账「＋ 标签」挪到出处那行。
+
+**0.2.2 发了之后**
+- 「检查更新」覆盖装那条路一直没验：荣耀上的 14 12-04 被带主题的正式包（写 15）覆盖了，等 0.2.3 发了再验。
+- 带 `fa2fd1f` 的 debug 包：`build-share/daodian-0.2.2-debug-noticecounts.apk`。
+- 海报：`promo/poster-022b.png`（「到点之前」，源 `poster-022b.html`，`node promo/render-poster.mjs` 出图）；旧的 `poster-022` 第三块写的还是零件拼，别再用。
+- 11-21 debug 包临时写成 `versionCode` 15，读到库里旧的 `SOON`（「过一会儿再提」，11-18 删了）一打开就崩，清数据了事。12-04 查过：线上用户不会撞到，v4 → v5 迁移只写 `DAILY` / `NONE`；只有 11-18 之前装过开发包、存过 `SOON` 的库会崩。

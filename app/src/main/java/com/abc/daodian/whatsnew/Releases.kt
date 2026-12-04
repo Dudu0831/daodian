@@ -18,27 +18,6 @@ object Releases {
 
     val ALL: List<Release> = listOf(
         Release(
-            versionCode = 14,
-            versionName = "0.2.1",
-            pages = listOf(
-                Page(
-                    title = "按住说话",
-                    line = "按住麦克风说，松手就发；拖到右边，看着字再发。声音在手机里认，不上传。",
-                    media = "whatsnew/14/voice.webp"
-                ),
-                Page(
-                    title = "说一句就改",
-                    line = "「喝水那个改成 9 点」「删了明天的提醒」，不用自己翻列表。",
-                    media = "whatsnew/14/edit.webp"
-                ),
-                Page(
-                    title = "让它画给你看",
-                    line = "「把这周的开销画成图」，图就画在对话里，还能点。",
-                    media = "whatsnew/14/widget.webp"
-                )
-            )
-        ),
-        Release(
             versionCode = 15,
             versionName = "0.2.2",
             pages = listOf(
@@ -61,6 +40,17 @@ object Releases {
                     title = "钉到桌面上",
                     line = "「做张去旧金山的倒数卡片，带上清单」。看着顺眼就点「放到桌面」，在桌面上直接勾。",
                     media = "whatsnew/15/card.webp"
+                )
+            )
+        ),
+        Release(
+            versionCode = 16,
+            versionName = "0.2.3",
+            pages = listOf(
+                Page(
+                    title = "纸也能换颜色",
+                    line = "纸可以挑色，还能从上往下渐变，印色和气泡自己配。也可以直接说「照樱花配一套」。",
+                    media = "whatsnew/16/theme.webp"
                 )
             )
         )

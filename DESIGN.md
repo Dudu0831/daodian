@@ -1504,6 +1504,7 @@ MagicOS 各版本菜单名有出入，按关键词找：
 - 动图：动态 WebP，放在 `assets/whatsnew/<versionCode>/`，`ImageDecoder` + `AnimatedImageDrawable` 放（不加依赖）。画法是 three.js 简笔画，不录真机：场景写成页面，录成 WebP 再放进来，包里不带 three.js。文件不在就只画那块底色。包里只留最近一两版的条目和图。
 - 导出诊断里一行：看过到哪一版。
 - 0.2.0 是第一版用它：一页「通知管家」，说升级后什么都不听、要在对话里重新说（NOTICE_PLAN 第 10 节第 1 条就这么了结，不在对话里垫一句）。
+- 0.2.3（16）一页「纸也能换颜色」：动图演在对话里说「照樱花配一套」、点配色卡片「用这套」、整页从顶上往下染成米到樱的渐变（场景页 `promo/whatsnew-16-theme.html`，设计稿 <https://claude.ai/artifact/4WzCQ5DxySLroajJYCysUm>）。0.2.1 那三页连图删了，包里留 15、16。
 
 ---
 
